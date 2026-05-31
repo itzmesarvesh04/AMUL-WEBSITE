@@ -1,0 +1,170 @@
+/* Reset & Root Variables */
+:root {
+  --bg-color: #0b0204;
+  --primary-pink: #ff5e87;
+  --light-pink: #ffb8cb;
+  --gold-primary: #f6c85c;
+  --cream-white: #fff0f3;
+  --white: #ffffff;
+  --text-muted: #bda2a7;
+  
+  --font-main: 'Outfit', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-color);
+  color: var(--cream-white);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--primary-pink), var(--gold-primary));
+  border-radius: 4px;
+}
+
+/* Preloader styles */
+#preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #180509 0%, #080102 100%);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.8s cubic-bezier(0.77, 0, 0.175, 1), visibility 0.8s;
+}
+
+#preloader.fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.preloader-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo-spinner {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: rgba(255, 94, 135, 0.06);
+  border: 1px solid rgba(255, 94, 135, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 25px;
+  box-shadow: 0 0 25px rgba(255, 94, 135, 0.1);
+  position: relative;
+}
+
+.logo-spinner::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--primary-pink);
+  border-bottom-color: var(--gold-primary);
+  animation: spinner-rotate 2s linear infinite;
+}
+
+.spin-icon {
+  font-size: 2.2rem;
+  color: var(--primary-pink);
+  animation: drop-pulse 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes spinner-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes drop-pulse {
+  0% { transform: scale(0.9); opacity: 0.7; filter: drop-shadow(0 0 2px rgba(255, 94, 135, 0.4)); }
+  100% { transform: scale(1.1); opacity: 1; filter: drop-shadow(0 0 10px rgba(255, 94, 135, 0.8)); }
+}
+
+#preloader h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, var(--white) 30%, var(--light-pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#preloader p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 30px;
+  letter-spacing: 0.5px;
+}
+
+.progress-bar-container {
+  width: 280px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.progress-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-pink), var(--gold-primary));
+  border-radius: 10px;
+  transition: width 0.1s ease-out;
+}
+
+.progress-text {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--primary-pink);
+}
+
+/* Canvas styling */
+#scroll-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* Scroll Spacer to define scroll length */
+.scroll-spacer {
+  height: 500vh; /* Determines the speed/depth of scrolling through 270 frames */
+  width: 100%;
+  position: relative;
+  z-index: 2;
+  pointer-events: none; /* Allows scrolling and keeps canvas interactive if needed */
+}
